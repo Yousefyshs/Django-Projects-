@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ competition.title }} | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <article class="hero">
+        <p class="meta">
+            من تنظيم {{ competition.organizer.username }} |
+            من {{ competition.start_date }} إلى {{ competition.end_date }}
+        </p>
+        <h1>{{ competition.title }}</h1>
+        <p>{{ competition.description }}</p>
+
+        {% if competition.image %}
+            <img class="cover" src="{{ competition.image.url }}" alt="{{ competition.title }}">
+        {% endif %}
+    </article>
+
+    <section class="grid">
+        <div class="card">
+            <h2>تفاصيل المسابقة</h2>
+            <p><strong>الشروط:</strong> {{ competition.conditions }}</p>
+            <p><strong>الجائزة:</strong> {{ competition.prize }}</p>
+            <p><strong>الحالة:</strong> {% if competition.is_active %}نشطة{% else %}مغلقة{% endif %}</p>
+            <a href="{% url 'register_participant' competition.id %}" class="button">سجل الآن</a>
+        </div>
+
+        <div class="card">
+            <h2>المشاركون</h2>
+            {% if competition.participants.all %}
+                <ul class="participants-list">
+                    {% for participant in competition.participants.all %}
+                        <li>{{ participant.name }} - {{ participant.email }}</li>
+                    {% empty %}
+                        <li>لا يوجد مشاركون مسجلون حتى الآن.</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

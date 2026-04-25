@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}المسابقات | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>اكتشف المسابقات وابدأ مسابقاتك الخاصة</h1>
+        <p class="meta">
+            تصفح المسابقات المتاحة، اطّلع على التفاصيل، وسجل بخطوات بسيطة.
+            ويمكن للمنظمين إنشاء مسابقات جديدة مباشرة من الموقع.
+        </p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'competition_create' %}" class="button">إنشاء مسابقة جديدة</a>
+        {% else %}
+            <a href="{% url 'signup' %}" class="button">انضم كمنظم</a>
+        {% endif %}
+    </section>
+
+    <section class="grid">
+        {% for competition in competitions %}
+            <article class="card">
+                <p class="meta">
+                    بواسطة {{ competition.organizer.username }} |
+                    عدد المشاركين: {{ competition.participants.count }}
+                </p>
+                <h2>
+                    <a href="{% url 'competition_detail' competition.id %}">{{ competition.title }}</a>
+                </h2>
+                <p>{{ competition.description|truncatewords:24 }}</p>
+                <p class="meta">
+                    من {{ competition.start_date }} إلى {{ competition.end_date }}
+                    {% if competition.is_active %}| نشطة{% else %}| مغلقة{% endif %}
+                </p>
+                <a href="{% url 'competition_detail' competition.id %}" class="button secondary">عرض التفاصيل</a>
+            </article>
+        {% empty %}
+            <article class="card">
+                <h2>لا توجد مسابقات حتى الآن</h2>
+                <p>ابدأ بإنشاء أول مسابقة من حساب المنظم الخاص بك.</p>
+            </article>
+        {% endfor %}
+    </section>
+{% endblock %}

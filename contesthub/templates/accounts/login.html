@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>تسجيل الدخول</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">دخول</button>
+        </form>
+        <p class="meta">
+            لا تملك حسابًا؟
+            <a href="{% url 'signup' %}">أنشئ حسابًا من هنا</a>.
+        </p>
+    </section>
+{% endblock %}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ContestHub{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f4efe7;
+            --surface: #fffaf3;
+            --ink: #1c1b1a;
+            --muted: #6f675f;
+            --accent: #c75c2a;
+            --accent-dark: #8f3710;
+            --line: #e6d7c8;
+            --success: #e6f5ea;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(180deg, #f8f3ec 0%, #efe4d5 100%);
+            color: var(--ink);
+            text-align: right;
+        }
+        a { color: var(--accent-dark); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container {
+            width: min(1100px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links form {
+            margin: 0;
+        }
+        .hero, .card, .form-card, .message {
+            background: rgba(255, 250, 243, 0.92);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 18px 50px rgba(77, 42, 22, 0.08);
+        }
+        .hero {
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+        .card {
+            padding: 1.25rem;
+        }
+        .form-card {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+        }
+        .button, button {
+            display: inline-block;
+            border: 0;
+            border-radius: 999px;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            font: inherit;
+        }
+        .button.secondary {
+            background: transparent;
+            color: var(--accent-dark);
+            border: 1px solid var(--line);
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem 0.9rem;
+            border: 1px solid #ccb8a5;
+            border-radius: 14px;
+            margin-top: 0.35rem;
+            background: #fff;
+            font: inherit;
+        }
+        label { font-weight: 700; }
+        .helptext { color: var(--muted); font-size: 0.9rem; }
+        ul.errorlist {
+            color: #8f1d16;
+            margin: 0.3rem 0 0.7rem;
+        }
+        .message {
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            background: var(--success);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        img.cover {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+        }
+        .participants-list {
+            padding-right: 1.2rem;
+        }
+        @media (max-width: 700px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a class="brand" href="{% url 'competition_list' %}">منصة المسابقات</a>
+            <div class="nav-links">
+                <a href="{% url 'competition_list' %}">المسابقات</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'competition_create' %}">إنشاء مسابقة</a>
+                    <span class="meta">مسجل الدخول: {{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="button secondary">تسجيل الخروج</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">تسجيل الدخول</a>
+                    <a href="{% url 'signup' %}" class="button">إنشاء حساب</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

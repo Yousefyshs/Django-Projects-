@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}التسجيل | {{ competition.title }}{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>التسجيل في {{ competition.title }}</h1>
+        <p class="meta">أدخل بياناتك للانضمام إلى هذه المسابقة.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">إرسال التسجيل</button>
+        </form>
+    </section>
+{% endblock %}
