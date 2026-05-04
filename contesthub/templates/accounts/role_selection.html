@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}اختيار نوع المستخدم | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>اختيار نوع المستخدم</h1>
+        <p class="meta">اختر المسار الذي تريد العمل من خلاله داخل المنصة.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button type="submit">فتح اللوحة المناسبة</button>
+                <a href="{% url 'visitor_dashboard' %}" class="button secondary">المتابعة كزائر</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

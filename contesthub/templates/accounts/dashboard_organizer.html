@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة المسؤول | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>لوحة المسؤول</h1>
+        <p class="meta">أنشئ المسابقات، راجع المشاركات، أدر المستخدمين، وتابع الإحصاءات والاقتراحات.</p>
+        <div class="actions">
+            <a href="{% url 'competition_create' %}" class="button">إنشاء مسابقة</a>
+            <a href="{% url 'competition_manage' %}" class="button secondary">إدارة المسابقات</a>
+            <a href="{% url 'manage_users' %}" class="button secondary">إدارة المستخدمين</a>
+            <a href="{% url 'suggestions_manage' %}" class="button secondary">إدارة الاقتراحات</a>
+            <a href="{% url 'analytics' %}" class="button secondary">تحليل الإحصائيات</a>
+        </div>
+    </section>
+
+    <section class="stat-grid">
+        <article class="stat"><span class="meta">المسابقات</span><strong>{{ stats.competitions_count }}</strong></article>
+        <article class="stat"><span class="meta">المشاركات</span><strong>{{ stats.submissions_count }}</strong></article>
+        <article class="stat"><span class="meta">المستخدمون المشاركون</span><strong>{{ stats.participants_count }}</strong></article>
+        <article class="stat"><span class="meta">الاقتراحات</span><strong>{{ stats.suggestions_count }}</strong></article>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <h2>أحدث المسابقات</h2>
+            {% for competition in competitions %}
+                <p>
+                    <strong>{{ competition.title }}</strong>
+                    <span class="meta"> - {{ competition.submissions_count }} مشاركة</span>
+                </p>
+            {% empty %}
+                <p class="empty-state">لا توجد مسابقات أنشأتها بعد.</p>
+            {% endfor %}
+        </article>
+
+        <article class="card">
+            <h2>أحدث المشاركات</h2>
+            {% for submission in submissions %}
+                <p>
+                    <strong>{{ submission.participant.username }}</strong>
+                    <span class="meta"> - {{ submission.competition.title }}</span>
+                </p>
+            {% empty %}
+                <p class="empty-state">لا توجد مشاركات حتى الآن.</p>
+            {% endfor %}
+        </article>
+
+        <article class="card">
+            <h2>الإشعارات</h2>
+            {% for notification in notifications %}
+                <p><strong>{{ notification.title }}</strong><br>{{ notification.message }}</p>
+            {% empty %}
+                <p class="empty-state">لا توجد إشعارات حتى الآن.</p>
+            {% endfor %}
+        </article>
+    </section>
+{% endblock %}

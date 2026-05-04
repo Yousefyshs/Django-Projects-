@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}تحليل الإحصائيات | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>تحليل الإحصائيات</h1>
+        <p class="meta">نظرة عامة على أداء المسابقات وعدد المشاركات والفائزين.</p>
+    </section>
+
+    <section class="card">
+        <table class="table-list">
+            <thead>
+                <tr>
+                    <th>المسابقة</th>
+                    <th>الحالة</th>
+                    <th>عدد المشاركات</th>
+                    <th>عدد الفائزين</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for competition in competitions %}
+                    <tr>
+                        <td>{{ competition.title }}</td>
+                        <td>{{ competition.get_status_display }}</td>
+                        <td>{{ competition.submissions_count }}</td>
+                        <td>{{ competition.winners_count }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">لا توجد بيانات كافية بعد.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

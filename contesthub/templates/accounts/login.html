@@ -5,6 +5,7 @@
 {% block content %}
     <section class="form-card">
         <h1>تسجيل الدخول</h1>
+        <p class="meta">بعد الدخول يمكنك اختيار نوع الاستخدام والانتقال إلى اللوحة المناسبة.</p>
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}

@@ -6,6 +6,9 @@
     <section class="form-card">
         <h1>ركن الاقتراحات</h1>
         <p class="meta">شاركنا اقتراحاتك أو ملاحظاتك لتحسين المنصة.</p>
+        <div class="actions">
+            <a href="{% url 'participant_dashboard' %}" class="button secondary">العودة إلى لوحة المشارك</a>
+        </div>
 
         <form method="post">
             {% csrf_token %}

@@ -2,12 +2,15 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
+from accounts.models import UserProfile
 from .models import Competition
 
 
 class CompetitionViewsTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username="organizer", password="pass12345")
+        self.user.profile.role = UserProfile.Role.ORGANIZER
+        self.user.profile.save()
         self.competition = Competition.objects.create(
             organizer=self.user,
             title="Design Challenge",
@@ -47,3 +50,8 @@ class CompetitionViewsTests(TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertTrue(Competition.objects.filter(title="Code Sprint").exists())
+
+    def test_visitor_dashboard_is_available(self):
+        response = self.client.get(reverse("visitor_dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "لوحة الزائر")

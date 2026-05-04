@@ -2,6 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
+from accounts.models import UserProfile
 from competitions.models import Competition
 from .models import Participant, Submission, Suggestion
 
@@ -9,6 +10,8 @@ from .models import Participant, Submission, Suggestion
 class ParticipantRegistrationTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username="organizer", password="pass12345")
+        self.user.profile.role = UserProfile.Role.ORGANIZER
+        self.user.profile.save()
         self.competition = Competition.objects.create(
             organizer=self.user,
             title="Essay Contest",
@@ -24,6 +27,8 @@ class ParticipantRegistrationTests(TestCase):
             is_active=True,
         )
         self.student = User.objects.create_user(username="student", password="pass12345")
+        self.student.profile.role = UserProfile.Role.PARTICIPANT
+        self.student.profile.save()
 
     def test_participant_can_register(self):
         response = self.client.post(
@@ -68,3 +73,8 @@ class ParticipantRegistrationTests(TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertTrue(Suggestion.objects.filter(user=self.student).exists())
+
+    def test_organizer_can_view_suggestions_management(self):
+        self.client.login(username="organizer", password="pass12345")
+        response = self.client.get(reverse("suggestions_manage"))
+        self.assertEqual(response.status_code, 200)

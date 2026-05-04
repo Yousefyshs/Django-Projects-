@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الاقتراحات | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>إدارة الاقتراحات</h1>
+        <p class="meta">مراجعة الملاحظات الواردة من المشاركين لتحسين المنصة.</p>
+    </section>
+
+    <section class="card">
+        <table class="table-list">
+            <thead>
+                <tr>
+                    <th>المستخدم</th>
+                    <th>الاقتراح</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for suggestion in suggestions %}
+                    <tr>
+                        <td>{{ suggestion.user.username }}</td>
+                        <td>{{ suggestion.content }}</td>
+                        <td>{{ suggestion.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">لا توجد اقتراحات بعد.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

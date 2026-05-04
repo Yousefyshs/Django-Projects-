@@ -18,10 +18,12 @@ from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
+from accounts.views import visitor_dashboard
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
+    path('', visitor_dashboard, name='home'),
     path('', include('competitions.urls')),
     path('', include('participants.urls')),
 ]

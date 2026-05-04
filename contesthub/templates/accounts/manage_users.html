@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة المستخدمين | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>إدارة المستخدمين</h1>
+        <p class="meta">عرض سريع لأنواع المستخدمين ونشاطهم داخل المنصة.</p>
+    </section>
+
+    <section class="card">
+        <table class="table-list">
+            <thead>
+                <tr>
+                    <th>اسم المستخدم</th>
+                    <th>البريد</th>
+                    <th>الدور</th>
+                    <th>عدد المشاركات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for profile_user in users %}
+                    <tr>
+                        <td>{{ profile_user.username }}</td>
+                        <td>{{ profile_user.email }}</td>
+                        <td>{{ profile_user.profile.get_role_display }}</td>
+                        <td>{{ profile_user.submissions_count }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">لا يوجد مستخدمون بعد.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

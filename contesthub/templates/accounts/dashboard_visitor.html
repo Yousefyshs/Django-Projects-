@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة الزائر | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>لوحة الزائر</h1>
+        <p class="meta">يمكنك استعراض المسابقات والبحث عنها وعرض تفاصيلها. التقديم يتطلب تسجيل الدخول واختيار دور المشارك.</p>
+        <div class="actions">
+            <a href="{% url 'signup' %}" class="button">التسجيل</a>
+            <a href="{% url 'login' %}" class="button secondary">تسجيل الدخول</a>
+        </div>
+    </section>
+
+    <form method="get" class="inline-form">
+        <div>
+            <label for="q">البحث</label>
+            <input type="text" name="q" id="q" value="{{ search_query }}" placeholder="ابحث عن مسابقة">
+        </div>
+        <div>
+            <button type="submit">عرض المسابقات</button>
+        </div>
+    </form>
+
+    <section class="grid">
+        {% for competition in competitions %}
+            <article class="card">
+                <p class="meta">بواسطة {{ competition.organizer.username }} | {{ competition.get_status_display }}</p>
+                <h2>{{ competition.title }}</h2>
+                <p>{{ competition.description|truncatewords:22 }}</p>
+                <div class="actions">
+                    <a href="{% url 'competition_detail' competition.id %}" class="button secondary">عرض التفاصيل</a>
+                    <a href="{% url 'signup' %}" class="button">لا يمكن التقديم</a>
+                </div>
+            </article>
+        {% empty %}
+            <article class="card">
+                <h2>لا توجد مسابقات مطابقة</h2>
+                <p>جرّب تعديل كلمات البحث أو عد لاحقًا.</p>
+            </article>
+        {% endfor %}
+    </section>
+{% endblock %}

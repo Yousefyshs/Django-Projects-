@@ -26,14 +26,16 @@
             <p><strong>الجائزة:</strong> {{ competition.prize }}</p>
             <p><strong>تفاصيل الجوائز:</strong> {{ competition.prizes|default:"سيتم الإعلان عنها لاحقًا." }}</p>
             <p><strong>الحالة:</strong> {{ competition.get_status_display }}</p>
-            {% if user.is_authenticated %}
-                <a href="{% url 'submit_entry' competition.id %}" class="button">تقديم مشاركة</a>
-            {% else %}
-                <a href="{% url 'login' %}" class="button">سجل الدخول للمشاركة</a>
-            {% endif %}
-            {% if user == competition.organizer %}
-                <a href="{% url 'review_submissions' competition.id %}" class="button secondary">مراجعة المشاركات</a>
-            {% endif %}
+            <div class="actions">
+                {% if user.is_authenticated and user.profile.role == "participant" %}
+                    <a href="{% url 'submit_entry' competition.id %}" class="button">تقديم مشاركة</a>
+                {% elif user.is_authenticated and user == competition.organizer %}
+                    <a href="{% url 'review_submissions' competition.id %}" class="button">مراجعة المشاركات</a>
+                    <a href="{% url 'competition_update' competition.id %}" class="button secondary">تعديل المسابقة</a>
+                {% else %}
+                    <a href="{% url 'signup' %}" class="button">لا يمكن التقديم قبل التسجيل</a>
+                {% endif %}
+            </div>
         </div>
 
         <div class="card">

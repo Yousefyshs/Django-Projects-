@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة المشارك | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>لوحة المشارك</h1>
+        <p class="meta">اعرض المسابقات، قدّم مشاركاتك، وتابع النتائج والتنبيهات من مكان واحد.</p>
+        <div class="actions">
+            <a href="{% url 'my_submissions' %}" class="button">عرض مشاركاتي</a>
+            <a href="{% url 'suggestion_create' %}" class="button secondary">إرسال اقتراح</a>
+        </div>
+    </section>
+
+    <form method="get" class="inline-form">
+        <div>
+            <label for="q">البحث عن مسابقة</label>
+            <input type="text" name="q" id="q" value="{{ search_query }}" placeholder="عنوان أو وصف المسابقة">
+        </div>
+        <div>
+            <button type="submit">بحث</button>
+        </div>
+    </form>
+
+    <section class="grid">
+        <article class="card">
+            <h2>المسابقات المتاحة</h2>
+            {% for competition in competitions %}
+                <p>
+                    <a href="{% url 'competition_detail' competition.id %}">{{ competition.title }}</a>
+                    <span class="meta"> - {{ competition.get_submission_type_display }}</span>
+                </p>
+            {% empty %}
+                <p class="empty-state">لا توجد مسابقات متاحة حاليًا.</p>
+            {% endfor %}
+        </article>
+
+        <article class="card">
+            <h2>أحدث المشاركات</h2>
+            {% for submission in submissions %}
+                <p>
+                    <strong>{{ submission.competition.title }}</strong>
+                    <span class="meta"> - {{ submission.get_review_status_display }}</span>
+                </p>
+            {% empty %}
+                <p class="empty-state">لم ترسل أي مشاركة بعد.</p>
+            {% endfor %}
+        </article>
+
+        <article class="card">
+            <h2>الإشعارات</h2>
+            {% for notification in notifications %}
+                <p><strong>{{ notification.title }}</strong><br>{{ notification.message }}</p>
+            {% empty %}
+                <p class="empty-state">لا توجد إشعارات حتى الآن.</p>
+            {% endfor %}
+        </article>
+    </section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}حذف مسابقة | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>حذف المسابقة</h1>
+        <p>هل أنت متأكد من حذف <strong>{{ competition.title }}</strong>؟</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit">تأكيد الحذف</button>
+                <a href="{% url 'competition_manage' %}" class="button secondary">إلغاء</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}
