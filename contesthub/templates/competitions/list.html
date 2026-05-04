@@ -6,13 +6,13 @@
     <section class="hero">
         <h1>اكتشف المسابقات وابدأ مسابقاتك الخاصة</h1>
         <p class="meta">
-            تصفح المسابقات المتاحة، اطّلع على التفاصيل، وسجل بخطوات بسيطة.
-            ويمكن للمنظمين إنشاء مسابقات جديدة مباشرة من الموقع.
+            تصفح المسابقات المتاحة، اطّلع على التفاصيل، وأرسل مشاركتك من حسابك.
+            ويمكن للمنظمين إنشاء مسابقات جديدة ومتابعة التقييم وإعلان النتائج.
         </p>
         {% if user.is_authenticated %}
             <a href="{% url 'competition_create' %}" class="button">إنشاء مسابقة جديدة</a>
         {% else %}
-            <a href="{% url 'signup' %}" class="button">انضم كمنظم</a>
+            <a href="{% url 'signup' %}" class="button">إنشاء حساب جديد</a>
         {% endif %}
     </section>
 
@@ -21,7 +21,7 @@
             <article class="card">
                 <p class="meta">
                     بواسطة {{ competition.organizer.username }} |
-                    عدد المشاركين: {{ competition.participants.count }}
+                    عدد المشاركات: {{ competition.submissions.count }}
                 </p>
                 <h2>
                     <a href="{% url 'competition_detail' competition.id %}">{{ competition.title }}</a>
@@ -29,7 +29,7 @@
                 <p>{{ competition.description|truncatewords:24 }}</p>
                 <p class="meta">
                     من {{ competition.start_date }} إلى {{ competition.end_date }}
-                    {% if competition.is_active %}| نشطة{% else %}| مغلقة{% endif %}
+                    | {{ competition.get_status_display }}
                 </p>
                 <a href="{% url 'competition_detail' competition.id %}" class="button secondary">عرض التفاصيل</a>
             </article>

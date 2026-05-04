@@ -13,9 +13,13 @@ class CompetitionViewsTests(TestCase):
             title="Design Challenge",
             description="Create a visual identity.",
             conditions="Open to all students.",
+            rules="Submit original work only.",
             prize="$500",
+            prizes="First place only.",
             start_date="2026-03-01",
             end_date="2026-03-31",
+            submission_type=Competition.SubmissionType.FILE,
+            status=Competition.Status.ACTIVE,
             is_active=True,
         )
 
@@ -32,10 +36,13 @@ class CompetitionViewsTests(TestCase):
                 "title": "Code Sprint",
                 "description": "Solve coding problems.",
                 "conditions": "Teams of two.",
+                "rules": "Original solutions only.",
+                "submission_type": Competition.SubmissionType.TEXT,
                 "prize": "$1000",
+                "prizes": "Top 3 teams",
                 "start_date": "2026-04-01",
                 "end_date": "2026-04-10",
-                "is_active": True,
+                "status": Competition.Status.ACTIVE,
             },
         )
         self.assertEqual(response.status_code, 302)

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}ركن الاقتراحات | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>ركن الاقتراحات</h1>
+        <p class="meta">شاركنا اقتراحاتك أو ملاحظاتك لتحسين المنصة.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">إرسال الاقتراح</button>
+        </form>
+    </section>
+{% endblock %}

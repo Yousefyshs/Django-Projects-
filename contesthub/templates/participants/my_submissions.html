@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}مشاركاتي | منصة المسابقات{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>مشاركاتي</h1>
+        <p class="meta">تابع حالة مشاركاتك ونتائجها من مكان واحد.</p>
+    </section>
+
+    <section class="grid">
+        {% for submission in submissions %}
+            <article class="card">
+                <p class="meta">{{ submission.submitted_at|date:"Y-m-d H:i" }}</p>
+                <h2>{{ submission.competition.title }}</h2>
+                <p><strong>الحالة:</strong> {{ submission.get_review_status_display }}</p>
+                {% if submission.score %}
+                    <p><strong>الدرجة:</strong> {{ submission.score }}</p>
+                {% endif %}
+                {% if submission.is_winner %}
+                    <p><strong>النتيجة:</strong> فائز</p>
+                {% endif %}
+                <a href="{% url 'competition_detail' submission.competition.id %}" class="button secondary">عرض المسابقة</a>
+            </article>
+        {% empty %}
+            <article class="card">
+                <h2>لا توجد مشاركات بعد</h2>
+                <p>يمكنك البدء من صفحة المسابقات ثم اختيار المسابقة المناسبة.</p>
+            </article>
+        {% endfor %}
+    </section>
+{% endblock %}

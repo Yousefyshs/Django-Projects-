@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}مراجعة المشاركات | {{ competition.title }}{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>مراجعة مشاركات {{ competition.title }}</h1>
+        <p class="meta">يمكنك تقييم المشاركات ثم إعلان النتائج عند اكتمال المراجعة.</p>
+        <a href="{% url 'announce_results' competition.id %}" class="button">إعلان النتائج</a>
+    </section>
+
+    <section class="grid">
+        {% for submission in submissions %}
+            <article class="card">
+                <h2>{{ submission.participant.username }}</h2>
+                <p><strong>نص المشاركة:</strong> {{ submission.submission_text|default:"لا يوجد" }}</p>
+                {% if submission.submission_file %}
+                    <p><a href="{{ submission.submission_file.url }}">تنزيل الملف المرفق</a></p>
+                {% endif %}
+                {% if submission.external_link %}
+                    <p><a href="{{ submission.external_link }}">فتح الرابط الخارجي</a></p>
+                {% endif %}
+                <form method="post" action="{% url 'update_submission_review' submission.id %}">
+                    {% csrf_token %}
+                    <p>
+                        <label for="review_status_{{ submission.id }}">الحالة</label>
+                        <select name="review_status" id="review_status_{{ submission.id }}">
+                            {% for value, label in submission.ReviewStatus.choices %}
+                                <option value="{{ value }}"{% if submission.review_status == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </p>
+                    <p>
+                        <label for="score_{{ submission.id }}">الدرجة</label>
+                        <input type="number" name="score" id="score_{{ submission.id }}" value="{{ submission.score|default:'' }}" min="0">
+                    </p>
+                    <button type="submit">حفظ التقييم</button>
+                </form>
+            </article>
+        {% empty %}
+            <article class="card">
+                <h2>لا توجد مشاركات</h2>
+                <p>لم تصل أي مشاركات لهذه المسابقة حتى الآن.</p>
+            </article>
+        {% endfor %}
+    </section>
+{% endblock %}

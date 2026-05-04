@@ -7,7 +7,7 @@ from .models import Competition
 
 
 def competition_list(request):
-    competitions = Competition.objects.select_related("organizer").prefetch_related("participants")
+    competitions = Competition.objects.select_related("organizer").prefetch_related("submissions")
     return render(
         request,
         "competitions/list.html",
@@ -17,7 +17,7 @@ def competition_list(request):
 
 def competition_detail(request, id):
     competition = get_object_or_404(
-        Competition.objects.select_related("organizer").prefetch_related("participants"),
+        Competition.objects.select_related("organizer").prefetch_related("submissions__participant"),
         id=id,
     )
     return render(

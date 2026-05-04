@@ -6,7 +6,8 @@
     <article class="hero">
         <p class="meta">
             من تنظيم {{ competition.organizer.username }} |
-            من {{ competition.start_date }} إلى {{ competition.end_date }}
+            من {{ competition.start_date }} إلى {{ competition.end_date }} |
+            {{ competition.get_status_display }}
         </p>
         <h1>{{ competition.title }}</h1>
         <p>{{ competition.description }}</p>
@@ -20,19 +21,36 @@
         <div class="card">
             <h2>تفاصيل المسابقة</h2>
             <p><strong>الشروط:</strong> {{ competition.conditions }}</p>
+            <p><strong>القواعد:</strong> {{ competition.rules|default:"لا توجد قواعد إضافية." }}</p>
+            <p><strong>نوع المشاركة:</strong> {{ competition.get_submission_type_display }}</p>
             <p><strong>الجائزة:</strong> {{ competition.prize }}</p>
-            <p><strong>الحالة:</strong> {% if competition.is_active %}نشطة{% else %}مغلقة{% endif %}</p>
-            <a href="{% url 'register_participant' competition.id %}" class="button">سجل الآن</a>
+            <p><strong>تفاصيل الجوائز:</strong> {{ competition.prizes|default:"سيتم الإعلان عنها لاحقًا." }}</p>
+            <p><strong>الحالة:</strong> {{ competition.get_status_display }}</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'submit_entry' competition.id %}" class="button">تقديم مشاركة</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="button">سجل الدخول للمشاركة</a>
+            {% endif %}
+            {% if user == competition.organizer %}
+                <a href="{% url 'review_submissions' competition.id %}" class="button secondary">مراجعة المشاركات</a>
+            {% endif %}
         </div>
 
         <div class="card">
-            <h2>المشاركون</h2>
-            {% if competition.participants.all %}
+            <h2>المشاركات والنتائج</h2>
+            {% if competition.submissions.all %}
                 <ul class="participants-list">
-                    {% for participant in competition.participants.all %}
-                        <li>{{ participant.name }} - {{ participant.email }}</li>
+                    {% for submission in competition.submissions.all %}
+                        <li>
+                            {{ submission.participant.username }}
+                            {% if competition.status == "results" %}
+                                - {{ submission.get_review_status_display }}
+                                {% if submission.score %} - الدرجة: {{ submission.score }}{% endif %}
+                                {% if submission.is_winner %} - فائز{% endif %}
+                            {% endif %}
+                        </li>
                     {% empty %}
-                        <li>لا يوجد مشاركون مسجلون حتى الآن.</li>
+                        <li>لا توجد مشاركات حتى الآن.</li>
                     {% endfor %}
                 </ul>
             {% endif %}

@@ -13,21 +13,27 @@ class CompetitionForm(forms.ModelForm):
             "title",
             "description",
             "conditions",
+            "rules",
+            "submission_type",
             "prize",
+            "prizes",
             "image",
             "start_date",
             "end_date",
-            "is_active",
+            "status",
         )
         labels = {
             "title": "عنوان المسابقة",
             "description": "وصف المسابقة",
             "conditions": "الشروط",
+            "rules": "القواعد",
+            "submission_type": "نوع المشاركة",
             "prize": "الجائزة",
+            "prizes": "تفاصيل الجوائز",
             "image": "صورة المسابقة",
             "start_date": "تاريخ البداية",
             "end_date": "تاريخ النهاية",
-            "is_active": "المسابقة مفعلة",
+            "status": "الحالة",
         }
 
     def clean(self):
@@ -39,3 +45,10 @@ class CompetitionForm(forms.ModelForm):
             raise forms.ValidationError("يجب أن يكون تاريخ النهاية بعد تاريخ البداية.")
 
         return cleaned_data
+
+    def save(self, commit=True):
+        competition = super().save(commit=False)
+        competition.is_active = competition.status == Competition.Status.ACTIVE
+        if commit:
+            competition.save()
+        return competition

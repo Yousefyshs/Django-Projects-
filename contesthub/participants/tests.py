@@ -3,7 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from competitions.models import Competition
-from .models import Participant
+from .models import Participant, Submission, Suggestion
 
 
 class ParticipantRegistrationTests(TestCase):
@@ -14,11 +14,16 @@ class ParticipantRegistrationTests(TestCase):
             title="Essay Contest",
             description="Write an essay.",
             conditions="One submission only.",
+            rules="Arabic language only.",
             prize="$200",
+            prizes="Cash award",
             start_date="2026-03-01",
             end_date="2026-03-20",
+            submission_type=Competition.SubmissionType.TEXT,
+            status=Competition.Status.ACTIVE,
             is_active=True,
         )
+        self.student = User.objects.create_user(username="student", password="pass12345")
 
     def test_participant_can_register(self):
         response = self.client.post(
@@ -40,3 +45,26 @@ class ParticipantRegistrationTests(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "هذا البريد مسجل بالفعل")
+
+    def test_logged_in_user_can_submit_entry(self):
+        self.client.login(username="student", password="pass12345")
+        response = self.client.post(
+            reverse("submit_entry", args=[self.competition.id]),
+            {"submission_text": "My essay submission."},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            Submission.objects.filter(
+                competition=self.competition,
+                participant=self.student,
+            ).exists()
+        )
+
+    def test_logged_in_user_can_send_suggestion(self):
+        self.client.login(username="student", password="pass12345")
+        response = self.client.post(
+            reverse("suggestion_create"),
+            {"content": "Please add notifications."},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(Suggestion.objects.filter(user=self.student).exists())

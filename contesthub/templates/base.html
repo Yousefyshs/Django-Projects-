@@ -138,6 +138,8 @@
             <div class="nav-links">
                 <a href="{% url 'competition_list' %}">المسابقات</a>
                 {% if user.is_authenticated %}
+                    <a href="{% url 'my_submissions' %}">مشاركاتي</a>
+                    <a href="{% url 'suggestion_create' %}">الاقتراحات</a>
                     <a href="{% url 'competition_create' %}">إنشاء مسابقة</a>
                     <span class="meta">مسجل الدخول: {{ user.username }}</span>
                     <form method="post" action="{% url 'logout' %}">
